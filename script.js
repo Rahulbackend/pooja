@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initScrollSpy();
   initReveal();
+  initCyberCanvas();
 });
 
 /* Mobile Navigation */
@@ -304,6 +305,71 @@ function initReveal() {
   );
 
   els.forEach((el) => observer.observe(el));
+}
+
+/* Subtle Animated Emerald Cyber Network Canvas */
+function initCyberCanvas() {
+  const canvas = document.getElementById('cyberCanvas');
+  if (!canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    const count = Math.min(54, Math.max(24, Math.floor((width * height) / 26000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.36,
+      vy: (Math.random() - 0.5) * 0.36,
+      r: Math.random() * 1.6 + 1.1,
+    }));
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, width, height);
+    const maxDist = 145;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > width) a.vx *= -1;
+      if (a.y < 0 || a.y > height) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(46, 229, 139, 0.52)';
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.19;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(46, 229, 139, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  requestAnimationFrame(step);
 }
 
 /* Toast Helper */
