@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja J — AI &amp; Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of Pooja J, M.Sc. Artificial Intelligence & Cybersecurity student preparing for L1 SOC roles. Creator of SILENTBAIT and PhishGuard AI Enterprise." />
+  <meta name="theme-color" content="#090d16" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--emerald" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">pooja<span class="accent">.sec</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to L1 SOC &amp; Cybersecurity Roles</span>
+        </div>
+
+        <h1 class="hero-title">
+          Pooja J
+        </h1>
+        <p class="hero-subtitle">
+          M.Sc. AI &amp; Cybersecurity &middot; CHRIST (Deemed to be University), Bengaluru
+        </p>
+        <p class="hero-lead">
+          Defending systems at the intersection of <strong>Security Operations (SOC)</strong> and
+          <strong>applied AI</strong>. Building explainable threat-detection tools—from decoy-based
+          insider detection to async phishing scanners—backed by hands-on log analysis and alert triage.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          <a href="https://www.linkedin.com/in/pooja-j777" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            LinkedIn
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Mock SOC Alert Triage Widget -->
+      <aside class="soc-widget reveal" aria-label="Interactive alert triage preview inspired by SILENTBAIT">
+        <div class="soc-header">
+          <div class="soc-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="soc-title mono">silentbait-soc // triage-console</span>
+          <span class="soc-badge mono" id="triageCounter">0/3 triaged</span>
+        </div>
+
+        <div class="soc-list" role="tablist" aria-label="Simulated alerts">
+          <button type="button" class="alert-row is-active" data-alert="0" role="tab" aria-selected="true">
+            <span class="sev sev-high">HIGH</span>
+            <span class="alert-name">Decoy file read burst</span>
+            <span class="alert-state mono" data-state-for="0">OPEN</span>
+          </button>
+          <button type="button" class="alert-row" data-alert="1" role="tab" aria-selected="false">
+            <span class="sev sev-med">MED</span>
+            <span class="alert-name">Bulk URL redirect chain</span>
+            <span class="alert-state mono" data-state-for="1">OPEN</span>
+          </button>
+          <button type="button" class="alert-row" data-alert="2" role="tab" aria-selected="false">
+            <span class="sev sev-low">LOW</span>
+            <span class="alert-name">Off-hours login check</span>
+            <span class="alert-state mono" data-state-for="2">OPEN</span>
+          </button>
+        </div>
+
+        <div class="soc-detail" id="alertDetail">
+          <div class="soc-detail-meta mono">
+            <span id="alertSource">SILENTBAIT &middot; Isolation Forest</span>
+            <span id="alertScore">score: -0.78</span>
+          </div>
+          <p class="soc-detail-text" id="alertDesc">
+            Unsupervised anomaly model flagged sequential reads across planted canary documents outside normal baseline hours.
+          </p>
+          <div class="soc-detail-footer">
+            <span class="soc-action-label mono" id="alertRec">Action: Escalate &amp; document ticket</span>
+            <button type="button" class="btn-triage" id="triageBtn">Mark Triaged</button>
+          </div>
+        </div>
+        <p class="soc-footnote mono">Interactive preview &middot; simulated sample alerts</p>
+      </aside>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights container reveal" aria-label="Key highlights">
+      <div class="highlight-card">
+        <span class="highlight-value mono accent-emerald">7/7</span>
+        <span class="highlight-label">Simulated tests passed &middot; 0 false positives (SILENTBAIT)</span>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-value mono accent">7</span>
+        <span class="highlight-label">Verified certifications across Security, AI &amp; HPC</span>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-value mono">9.23</span>
+        <span class="highlight-label">B.Sc. Computer Science CGPA (Madras University)</span>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-value mono">L1 SOC</span>
+        <span class="highlight-label">TryHackMe labs &amp; UptoSkills internship experience</span>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about">
+      <div class="section-head reveal">
+        <span class="eyebrow mono">01 // About</span>
+        <h2>Focused on practical defense and explainable security</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-card reveal">
+          <p>
+            I am an M.Sc. Artificial Intelligence and Cybersecurity student (Batch 2025–27) at
+            <strong>CHRIST (Deemed to be University), Bengaluru</strong>, actively preparing for
+            L1 SOC Analyst roles through hands-on <strong>TryHackMe</strong> labs and
+            <strong>Infosys Springboard</strong> courses.
+          </p>
+          <p>
+            During my cybersecurity internship at <strong>UptoSkills</strong>, I developed a disciplined
+            workflow for log monitoring, alert triage, escalation notes, and clear ticket follow-up.
+            Alongside operations, I enjoy building lightweight security tools that make alerts
+            easier for analysts to understand and act on.
+          </p>
+        </div>
+
+        <div class="focus-stack reveal">
+          <div class="focus-item">
+            <span class="focus-icon mono">SOC</span>
+            <div>
+              <h3>Monitoring &amp; Triage</h3>
+              <p>Reviewing security logs, validating triggers, documenting incidents, and tracking escalations.</p>
+            </div>
+          </div>
+          <div class="focus-item">
+            <span class="focus-icon mono">AI</span>
+            <div>
+              <h3>Explainable Threat Detection</h3>
+              <p>Applying unsupervised anomaly detection (Isolation Forest) with clear, severity-tiered alerts.</p>
+            </div>
+          </div>
+          <div class="focus-item">
+            <span class="focus-icon mono">WEB</span>
+            <div>
+              <h3>Web App Security</h3>
+              <p>Hands-on familiarity with OWASP Top 10, Burp Suite, DVWA, and phishing URL analysis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section container" id="experience">
+      <div class="section-head reveal">
+        <span class="eyebrow mono">02 // Experience</span>
+        <h2>Internships</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="card experience-card">
+            <div class="card-top">
+              <div>
+                <h3>Cybersecurity Intern</h3>
+                <p class="company">UptoSkills &middot; New Delhi</p>
+              </div>
+              <span class="date-pill mono">Jun 2026 – Sep 2026</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Reviewed security logs and carried out routine monitoring to spot possible threats and unusual activity.</li>
+              <li>Triaged alerts, checking what triggered them and deciding which ones needed escalation.</li>
+              <li>Documented incident findings, wrote escalation notes, and tracked tickets to keep follow-up clear.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Log Analysis</span>
+              <span class="tag">Alert Triage</span>
+              <span class="tag">Incident Documentation</span>
+              <span class="tag">SOC Workflow</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section container" id="projects">
+      <div class="section-head reveal">
+        <span class="eyebrow mono">03 // Projects</span>
+        <h2>Selected Security Engineering</h2>
+        <p class="section-desc">Click any project to inspect its workflow, architecture, and outcomes.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card reveal">
+          <div class="project-meta">
+            <span class="project-type mono">Insider Threat Detection</span>
+            <span class="status-chip status-emerald mono">7/7 Passed &middot; 0 FP</span>
+          </div>
+          <h3>SILENTBAIT</h3>
+          <p class="project-tagline">AI-Driven Insider Threat Detection</p>
+          <p class="project-desc">
+            A Python detection pipeline that plants decoy files and flags unauthorized insider access
+            using an unsupervised Isolation Forest model—delivering explainable, severity-tiered alerts
+            on a live HTTPS dashboard.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Isolation Forest</span>
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">HTTPS Dashboard</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-open-project="silentbait">
+              Inspect Case Study
+            </button>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="project-meta">
+            <span class="project-type mono">Phishing Detection</span>
+            <span class="date-pill mono">Apr 2026 – May 2026</span>
+          </div>
+          <h3>PhishGuard AI Enterprise</h3>
+          <p class="project-tagline">Async Bulk URL Scanning Web Application</p>
+          <p class="project-desc">
+            A phishing detection web application engineered for efficient threat triage. Improved the
+            bulk URL scanning workflow with asynchronous handling and live progress updates for analysts.
+          </p>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Async Workflows</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-open-project="phishguard">
+              Inspect Case Study
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section container" id="skills">
+      <div class="section-head reveal">
+        <span class="eyebrow mono">04 // Skills</span>
+        <h2>Technical &amp; Domain Capabilities</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card skill-card reveal">
+          <h3 class="mono skill-heading">Technical Tools</h3>
+          <div class="pill-group">
+            <span class="pill">Python</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Linux (Kali Linux)</span>
+            <span class="pill">Burp Suite</span>
+            <span class="pill">Wireshark</span>
+            <span class="pill">TryHackMe</span>
+            <span class="pill">DVWA</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <h3 class="mono skill-heading">Security Domain</h3>
+          <div class="pill-group">
+            <span class="pill">Security Operations (SOC)</span>
+            <span class="pill">Threat Detection</span>
+            <span class="pill">Vulnerability Assessment</span>
+            <span class="pill">Web Application Security</span>
+            <span class="pill">Network Security</span>
+            <span class="pill">Incident Response</span>
+            <span class="pill">Log Analysis</span>
+            <span class="pill">Risk Assessment</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <h3 class="mono skill-heading">Soft Skills</h3>
+          <div class="pill-group">
+            <span class="pill">Leadership</span>
+            <span class="pill">Data Storytelling</span>
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Teamwork</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <h3 class="mono skill-heading">Languages</h3>
+          <div class="lang-list">
+            <div class="lang-row"><span>English</span><span class="mono muted">Proficient (C1)</span></div>
+            <div class="lang-row"><span>Tamil</span><span class="mono muted">Fluent</span></div>
+            <div class="lang-row"><span>Kannada</span><span class="mono muted">Conversational</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section container" id="certifications">
+      <div class="section-head section-head-row reveal">
+        <div>
+          <span class="eyebrow mono">05 // Certifications</span>
+          <h2>Credentials &amp; Continuous Learning</h2>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Filter certifications">
+          <button type="button" class="filter-btn is-active" data-filter="all">All <span class="mono">(7)</span></button>
+          <button type="button" class="filter-btn" data-filter="security">Security <span class="mono">(4)</span></button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; HPC <span class="mono">(3)</span></button>
+        </div>
+      </div>
+
+      <div class="certs-grid" id="certsGrid">
+        <article class="card cert-card reveal" data-category="security">
+          <div class="cert-top">
+            <span class="cert-cat mono">Security</span>
+            <span class="cert-date mono">Feb 2026</span>
+          </div>
+          <h3>CompTIA CySA+: Attack Types (Course)</h3>
+          <p class="cert-issuer">Infosys Springboard</p>
+        </article>
+
+        <article class="card cert-card reveal" data-category="security">
+          <div class="cert-top">
+            <span class="cert-cat mono">Security</span>
+            <span class="cert-date mono">Feb 2026</span>
+          </div>
+          <h3>CompTIA Security+: Fundamental Security Concepts (Course)</h3>
+          <p class="cert-issuer">Infosys Springboard</p>
+        </article>
+
+        <article class="card cert-card reveal" data-category="security">
+          <div class="cert-top">
+            <span class="cert-cat mono">Security</span>
+            <span class="cert-date mono">Feb 2026</span>
+          </div>
+          <h3>AI-Enabled Web Security Tools</h3>
+          <p class="cert-issuer">Certified</p>
+        </article>
+
+        <article class="card cert-card reveal" data-category="ai">
+          <div class="cert-top">
+            <span class="cert-cat mono cert-cat--ai">AI &amp; Analytics</span>
+            <span class="cert-date mono">Jan 2026</span>
+          </div>
+          <h3>STC on NextGen AgriTech: AI, Predictive Analytics &amp; Sustainable Farming</h3>
+          <p class="cert-issuer">Certified</p>
+        </article>
+
+        <article class="card cert-card reveal" data-category="ai">
+          <div class="cert-top">
+            <span class="cert-cat mono cert-cat--ai">Explainable AI</span>
+            <span class="cert-date mono">Dec 2025</span>
+          </div>
+          <h3>IEEE — Explainable AI (XAI) ICCIST (2025)</h3>
+          <p class="cert-issuer">Certified</p>
+        </article>
+
+        <article class="card cert-card reveal" data-category="ai">
+          <div class="cert-top">
+            <span class="cert-cat mono cert-cat--ai">HPC &amp; AI</span>
+            <span class="cert-date mono">Dec 2025</span>
+          </div>
+          <h3>Supercomputing India 2025 (SCI2025) NextGen HPC-AI-Quantum Experiential Learning Program</h3>
+          <p class="cert-issuer">Certified</p>
+        </article>
+
+        <article class="card cert-card reveal" data-category="security">
+          <div class="cert-top">
+            <span class="cert-cat mono">Security</span>
+            <span class="cert-date mono">Nov 2025</span>
+          </div>
+          <h3>OWASP Top 10: Web Application Security</h3>
+          <p class="cert-issuer">Certified</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section container" id="education">
+      <div class="section-head reveal">
+        <span class="eyebrow mono">06 // Education</span>
+        <h2>Academic Background</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="card edu-card">
+            <div class="card-top">
+              <div>
+                <h3>CHRIST (Deemed to be University), Bengaluru</h3>
+                <p class="company">M.Sc. (AI &amp; CS) — AI &amp; Cybersecurity</p>
+              </div>
+              <span class="date-pill mono">Jun 2025 – May 2027 (Expected)</span>
+            </div>
+            <p class="edu-score mono">Current Aggregate: 69.45%</p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="card edu-card">
+            <div class="card-top">
+              <div>
+                <h3>Thirumurugan Arts and Science Women's College, Thirupassur</h3>
+                <p class="company">B.Sc (Computer Science) &middot; Madras University</p>
+              </div>
+              <span class="date-pill mono">Aug 2022 – Mar 2025</span>
+            </div>
+            <p class="edu-score mono accent-emerald">CGPA: 9.23</p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="card edu-card">
+            <div class="card-top">
+              <div>
+                <h3>SRMJV, Chennai | CBSE</h3>
+                <p class="company">Senior Secondary &amp; Secondary Education</p>
+              </div>
+              <span class="date-pill mono">XII: Apr 2022 &middot; X: Apr 2020</span>
+            </div>
+            <p class="edu-score mono">Class XII: 7.92 CGPA &middot; Class X: 8.44 CGPA</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact">
+      <div class="card contact-card reveal">
+        <div class="contact-copy">
+          <span class="eyebrow mono">07 // Contact</span>
+          <h2>Let's connect on L1 SOC &amp; Cybersecurity opportunities</h2>
+          <p>
+            Based in <strong>Bengaluru, Karnataka</strong>. Reach out for internships, graduate
+            cybersecurity roles, or collaborations on AI-enabled security tooling.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:pooja.j@msaic.christuniversity.in" class="btn btn-primary">
+            Email Pooja
+          </a>
+          <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="pooja.j@msaic.christuniversity.in">
+            Copy Email Address
+          </button>
+          <a href="https://www.linkedin.com/in/pooja-j777" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            linkedin.com/in/pooja-j777
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>&copy; <span id="year">2026</span> Pooja J. Built with HTML, CSS &amp; JavaScript.</p>
+    <p class="mono muted">Bengaluru, India</p>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <span class="eyebrow mono" id="modalEyebrow">Case Study</span>
+      <h2 id="modalTitle">Project Title</h2>
+      <p class="modal-subtitle" id="modalSubtitle"></p>
+
+      <div class="modal-section">
+        <h3 class="mono">Overview</h3>
+        <p id="modalOverview"></p>
+      </div>
+
+      <div class="modal-section">
+        <h3 class="mono">Workflow Pipeline</h3>
+        <div class="pipeline" id="modalPipeline"></div>
+      </div>
+
+      <div class="modal-section">
+        <h3 class="mono">Key Highlights</h3>
+        <ul class="bullet-list" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3 class="mono">Tech Stack</h3>
+        <div class="tag-row" id="modalStack"></div>
+      </div>
+
+      <div class="modal-note mono">
+        Source code &amp; live demo links can be added in <code>script.js</code> under <code>PROJECTS</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
