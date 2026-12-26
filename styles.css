@@ -1,25 +1,28 @@
 /* ============================================
    Pooja J — AI & Cybersecurity Portfolio
-   Editorial Light & Deep Burgundy Design System
+   Soft Light · Dark Blue & Soft Pink Aurora Theme
    Clean, executive, recruiter-focused layout
    ============================================ */
 
 :root {
   --bg: #f8fafc;
   --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --surface-hover: #fcfdff;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-hover: rgba(255, 255, 255, 0.96);
   --surface-subtle: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: rgba(136, 19, 55, 0.35);
+  --border: rgba(226, 232, 240, 0.95);
+  --border-strong: rgba(30, 58, 138, 0.35);
 
   --text: #334155;
-  --text-strong: #0f172a;
+  --text-strong: #0b1220;
   --muted: #475569;
 
-  --cyan: #881337; /* Primary accent: Deep Burgundy */
-  --cyan-hover: #9f1239;
-  --cyan-soft: rgba(136, 19, 55, 0.08);
+  --cyan: #1e3a8a; /* Primary accent: Dark Blue */
+  --cyan-hover: #1d4ed8;
+  --cyan-soft: rgba(30, 58, 138, 0.08);
+
+  --pink: #db2777; /* Soft Pink accent */
+  --pink-soft: rgba(236, 72, 153, 0.11);
 
   --emerald: #0f766e; /* Verification accent: Muted Teal */
   --emerald-soft: rgba(15, 118, 110, 0.09);
@@ -27,11 +30,11 @@
   --amber: #b45309;
   --amber-soft: rgba(180, 83, 9, 0.1);
 
-  --rose: #9f1239;
-  --rose-soft: rgba(159, 18, 57, 0.1);
+  --rose: #be185d;
+  --rose-soft: rgba(236, 72, 153, 0.12);
 
-  --indigo: #1e3a5f; /* Secondary neutral accent: Deep Navy */
-  --indigo-soft: rgba(30, 58, 95, 0.09);
+  --indigo: #1e3a8a;
+  --indigo-soft: rgba(30, 58, 138, 0.09);
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -80,16 +83,16 @@ code,
   margin-inline: auto;
 }
 
-/* Subtle architectural grid backdrop */
+/* Subtle animated aurora + architectural grid backdrop */
 .bg-grid {
   position: fixed;
   inset: 0;
   z-index: -2;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
   pointer-events: none;
 }
 
@@ -97,24 +100,60 @@ code,
   position: fixed;
   z-index: -1;
   border-radius: 999px;
-  filter: blur(120px);
+  filter: blur(110px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .bg-glow--cyan {
-  width: 480px;
-  height: 480px;
-  background: rgba(136, 19, 55, 0.08);
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(30, 58, 138, 0.22) 0%, rgba(59, 130, 246, 0.12) 45%, transparent 72%);
   top: -180px;
   right: -120px;
+  animation: driftBlue 18s ease-in-out infinite alternate;
 }
 
 .bg-glow--emerald {
-  width: 420px;
-  height: 420px;
-  background: rgba(15, 118, 110, 0.06);
-  top: 460px;
-  left: -180px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.22) 0%, rgba(244, 114, 182, 0.12) 45%, transparent 72%);
+  top: 220px;
+  left: -160px;
+  animation: driftPink 22s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 480px;
+  height: 480px;
+  border-radius: 999px;
+  filter: blur(115px);
+  pointer-events: none;
+  bottom: -160px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(244, 114, 182, 0.14) 50%, transparent 74%);
+  animation: driftBottom 26s ease-in-out infinite alternate;
+}
+
+@keyframes driftBlue {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-90px, 70px, 0) scale(1.08); }
+  100% { transform: translate3d(-40px, 140px, 0) scale(0.96); }
+}
+
+@keyframes driftPink {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(110px, -60px, 0) scale(1.1); }
+  100% { transform: translate3d(60px, 90px, 0) scale(0.95); }
+}
+
+@keyframes driftBottom {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-80px, -70px, 0) scale(1.06); }
+  100% { transform: translate3d(60px, -40px, 0) scale(0.98); }
 }
 
 .accent {
@@ -162,7 +201,7 @@ code,
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: var(--cyan);
+  background: linear-gradient(135deg, var(--cyan), var(--pink));
 }
 
 .nav-links {
@@ -257,13 +296,13 @@ code,
 }
 
 .btn-primary {
-  background: var(--cyan);
+  background: linear-gradient(135deg, #0f172a 0%, var(--cyan) 100%);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(136, 19, 55, 0.22);
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.22);
 }
 
 .btn-primary:hover {
-  background: var(--cyan-hover);
+  background: linear-gradient(135deg, #1e293b 0%, var(--cyan-hover) 100%);
 }
 
 .btn-secondary {
@@ -555,6 +594,7 @@ code,
 
 .highlight-card {
   background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-top: 3px solid var(--cyan);
   border-radius: var(--radius-sm);
@@ -567,6 +607,10 @@ code,
 
 .highlight-card:first-child {
   border-top-color: var(--emerald);
+}
+
+.highlight-card:nth-child(2) {
+  border-top-color: var(--pink);
 }
 
 .highlight-value {
@@ -626,6 +670,7 @@ code,
 /* Cards */
 .card {
   background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.55rem;
@@ -995,8 +1040,8 @@ code,
 }
 
 .cert-cat--ai {
-  background: var(--indigo-soft);
-  color: var(--indigo);
+  background: var(--pink-soft);
+  color: var(--pink);
 }
 
 .cert-date {
@@ -1025,11 +1070,12 @@ code,
   justify-content: space-between;
   gap: 2rem;
   padding: 2.35rem;
-  border-color: rgba(136, 19, 55, 0.2);
+  border-color: rgba(30, 58, 138, 0.2);
   border-left: 4px solid var(--cyan);
   background:
-    radial-gradient(circle at top right, rgba(136, 19, 55, 0.05), transparent 55%),
-    #ffffff;
+    radial-gradient(circle at top right, rgba(236, 72, 153, 0.08), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(30, 58, 138, 0.06), transparent 52%),
+    rgba(255, 255, 255, 0.92);
 }
 
 .contact-copy {
@@ -1224,6 +1270,9 @@ code,
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .pulse-dot { animation: none; }
+  .bg-glow--cyan,
+  .bg-glow--emerald,
+  body::after { animation: none; }
 }
 
 /* Responsive */
