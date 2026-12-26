@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pooja J — AI &amp; Cybersecurity Portfolio</title>
   <meta name="description" content="Portfolio of Pooja J, M.Sc. Artificial Intelligence & Cybersecurity student preparing for L1 SOC roles. Creator of SILENTBAIT and PhishGuard AI Enterprise." />
-  <meta name="theme-color" content="#f8fafc" />
+  <meta name="theme-color" content="#08110e" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
+  <canvas id="cyberCanvas" aria-hidden="true"></canvas>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--emerald" aria-hidden="true"></div>
+  <div class="bg-watermark mono" aria-hidden="true">CYBERSECURITY</div>
 
   <!-- Navbar -->
   <header class="site-header" id="top">
@@ -50,8 +52,12 @@
           <span>Open to L1 SOC &amp; Cybersecurity Roles</span>
         </div>
 
-        <h1 class="hero-title">
-          Pooja J
+        <p class="hero-kicker mono">I'M POOJA J</p>
+        <h1 class="hero-title hero-display">
+          <span class="text-outline">SECURING</span>
+          <span class="text-solid">MODERN</span>
+          <span class="text-outline accent">CYBER</span>
+          <span class="text-accent">DEFENSE</span>
         </h1>
         <p class="hero-subtitle">
           M.Sc. AI &amp; Cybersecurity &middot; CHRIST (Deemed to be University), Bengaluru
@@ -75,8 +81,21 @@
         </div>
       </div>
 
-      <!-- Interactive Mock SOC Alert Triage Widget -->
-      <aside class="soc-widget reveal" aria-label="Interactive alert triage preview inspired by SILENTBAIT">
+      <div class="hero-visual reveal">
+        <!-- Animated Glowing Shield Radar Backdrop -->
+        <div class="shield-radar" aria-hidden="true">
+          <span class="radar-ring radar-ring--1"></span>
+          <span class="radar-ring radar-ring--2"></span>
+          <svg class="shield-svg" viewBox="0 0 120 132" fill="none">
+            <path d="M60 8L14 26V60C14 91.5 34.1 116.8 60 124C85.9 116.8 106 91.5 106 60V26L60 8Z" stroke="currentColor" stroke-width="2.5" fill="rgba(46, 229, 139, 0.06)"/>
+            <path d="M60 22L26 35.5V60C26 83.2 40.9 102.6 60 109.2C79.1 102.6 94 83.2 94 60V35.5L60 22Z" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+            <circle cx="60" cy="56" r="8" fill="currentColor"/>
+            <path d="M56 62L54 78H66L64 62H56Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Interactive Mock SOC Alert Triage Widget -->
+        <aside class="soc-widget" aria-label="Interactive alert triage preview inspired by SILENTBAIT">
         <div class="soc-header">
           <div class="soc-dots" aria-hidden="true">
             <span></span><span></span><span></span>
@@ -118,6 +137,7 @@
         </div>
         <p class="soc-footnote mono">Interactive preview &middot; simulated sample alerts</p>
       </aside>
+      </div>
     </section>
 
     <!-- Highlights Strip -->
@@ -545,6 +565,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
